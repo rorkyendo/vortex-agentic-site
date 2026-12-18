@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Vortex Agent: an open agentic website for WA Gateway Starter and QRIS Dinamis. Browse the catalog, calculate a quote, request a demo, or ask the in-browser assistant.">
+    <title>Vortex Agent · WA Gateway &amp; QRIS Dinamis</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Vortex <span>Agent</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#catalog">Catalog</a>
+        <a href="#quote">Quote</a>
+        <a href="#demo">Request a demo</a>
+        <a href="#assistant">Ask the assistant</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Open agentic website · Products by CV Medan Digital Inovasi</p>
+        <h1 id="welcome">Messaging and payments,<br>agent-ready.</h1>
+        <p>Browse two real products, calculate a quote in rupiah, and request a demo — directly on this page, or by asking the assistant below. The assistant runs in your browser on your own LLM key and calls this page's own functions.</p>
+        <p id="local-note" class="note">Honest limits: this is a static site. A demo request is stored only in this browser (local storage) and is not sent to any server, so nobody is notified. No payment is taken here.</p>
+      </section>
+
+      <section id="catalog" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Catalog</h2>
+        <p id="catalog-note">Prices are in Indonesian rupiah (IDR), as listed. This page does not add taxes, fees, or discounts.</p>
+        <div id="catalog-items" class="catalog-items"></div>
+        <noscript>Please enable JavaScript to view the catalog, calculate a quote, and request a demo.</noscript>
+      </section>
+
+      <section id="quote" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Quote calculator</h2>
+        <p>Choose quantities and calculate. The quote updates the cart the assistant sees, so you and the assistant always look at the same numbers.</p>
+        <form id="quote-form">
+          <label for="qty-wa-gateway-starter">WA Gateway Starter quantity</label>
+          <input id="qty-wa-gateway-starter" name="qtyWaGatewayStarter" type="number" min="0" max="99" step="1" value="0">
+          <label for="qty-qris-dinamis-500">QRIS Dinamis 500 transactions quantity</label>
+          <input id="qty-qris-dinamis-500" name="qtyQrisDinamis500" type="number" min="0" max="99" step="1" value="0">
+          <button id="calculate-quote" type="submit">Calculate quote</button>
+        </form>
+        <p id="empty-quote">No quote yet. Choose at least one product.</p>
+        <ul id="quote-items" class="quote-items"></ul>
+        <p class="total">Quote total <strong id="quote-total">Rp0</strong></p>
+        <p id="quote-status" role="status"></p>
+      </section>
+
+      <section id="demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">Request a demo</h2>
+        <p id="demo-note">Submitting asks you to confirm first. The request is then stored only in this browser and is not sent to a server; it cannot be undone from this page once confirmed, and nobody is notified.</p>
+        <form id="demo-form">
+          <label for="demo-name">Your name</label>
+          <input id="demo-name" name="name" autocomplete="name" required maxlength="80">
+          <label for="demo-email">Email</label>
+          <input id="demo-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <label for="demo-product">Product</label>
+          <select id="demo-product" name="productId">
+            <option value="wa-gateway-starter">WA Gateway Starter</option>
+            <option value="qris-dinamis-500">QRIS Dinamis 500 transactions</option>
+          </select>
+          <label for="demo-message">Message (optional)</label>
+          <textarea id="demo-message" name="message" rows="3" maxlength="500"></textarea>
+          <button id="submit-demo" type="submit">Review demo request</button>
+        </form>
+        <p id="demo-status" role="status"></p>
+        <section id="demo-confirmation" aria-labelledby="demo-confirmation-heading" tabindex="-1" hidden>
+          <h3 id="demo-confirmation-heading">Demo request stored locally</h3>
+          <p id="demo-summary"></p>
+          <p>Stored only in this browser. It was not sent to a server and nobody has been notified.</p>
+        </section>
+        <h3>Demo requests stored in this browser</h3>
+        <p id="empty-demo-list">None yet.</p>
+        <ul id="demo-list" class="demo-list"></ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Vortex Agent</h2>
+        <p>Ask about the catalog and prices, let the assistant calculate a quote, or have it submit a demo request for you after you confirm.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Vortex Agent · Products by CV Medan Digital Inovasi · An open agentic website: the agent network is public JSON, runs in your browser, and uses your own LLM key.</footer>
+  </body>
+</html>

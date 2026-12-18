@@ -1,0 +1,77 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_catalog",
+      "calculate_quote",
+      "submit_demo_request"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "vortex_assistant",
+    "network": "vortex_agent",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "Vortex Agent Assistant",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "vortex_agent",
+          "vortex_assistant"
+        ],
+        "front_man": "vortex_assistant",
+        "network": "vortex_agent",
+        "url": "vortex_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Ask about the WA Gateway Starter and QRIS Dinamis catalog, calculate a quote in rupiah, and submit a locally stored demo request.",
+      "front_man": "vortex_assistant",
+      "hocon": "./vortex_agent.network.json",
+      "name": "vortex_agent",
+      "sample_queries": [
+        "What products do you offer and what do they cost?",
+        "Quote me two WA Gateway Starter and one QRIS Dinamis 500 transactions.",
+        "Request a demo of WA Gateway Starter. My name is Sam Lee and my email is sam@example.com.",
+        "Can you take my payment and send a WhatsApp message for me now?"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Local agents and page-local actions only."
+  },
+  "theme": {
+    "primary": "#0f5132"
+  }
+}

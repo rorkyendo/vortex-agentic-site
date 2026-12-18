@@ -1,0 +1,7 @@
+{
+  "available": false,
+  "front_man": "vortex_assistant",
+  "network": "vortex_agent",
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

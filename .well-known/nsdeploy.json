@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "vortex_agent",
+        "vortex_assistant"
+      ],
+      "front_man": "vortex_assistant",
+      "network": "vortex_agent",
+      "url": "vortex_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
